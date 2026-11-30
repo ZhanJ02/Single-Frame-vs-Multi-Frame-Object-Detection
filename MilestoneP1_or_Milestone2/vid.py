@@ -9,21 +9,20 @@ from ultralytics import YOLO
 # ================= EDIT SETTINGS HERE =================
 
 SEQUENCE_DIR = Path(
-    r"C:\Users\zhanj\Single-Frame-vs-Multi-Frame-Object-Detection"
-    r"\MilestoneP1_or_Milestone2\DETRAC\DETRAC-Images\MVI_40855"
+    r"C:\Users\zhanj\Single-Frame-vs-Multi-Frame-Object-Detection\MilestoneP1_or_Milestone2\VisDrone2019-VID-test-dev\sequences\uav0000201_00000_v"
 )
 
 OUTPUT_VIDEO = (
     SEQUENCE_DIR.parent.parent
     / "YOLOv26_Videos"
-    / "MVI_40855_detections.mp4"
+    / f"{SEQUENCE_DIR.name}_full_detections.mp4"
 )
 
 MODEL_WEIGHTS = "yolo26m.pt"
 CONFIDENCE = 0.25
 IMAGE_SIZE = 640
 
-# Playback speed; lower values produce slower playback.
+# Lower values produce slower playback.
 OUTPUT_FPS = 25
 
 # COCO classes: car=2, bus=5, truck=7.
@@ -35,7 +34,7 @@ DEVICE = 0 if torch.cuda.is_available() else "cpu"
 
 
 def numerical_sort_key(path):
-    """Sort frames as img1, img2, ..., img10."""
+    """Sort frames numerically: img1, img2, ..., img10."""
     return [
         int(part) if part.isdigit() else part.lower()
         for part in re.split(r"(\d+)", path.name)
@@ -61,6 +60,9 @@ def main():
     if not frames:
         raise RuntimeError(f"No images found in:\n{SEQUENCE_DIR}")
 
+    # Process every frame in the sequence.
+    total_frames = len(frames)
+
     first_frame = cv2.imread(str(frames[0]))
     if first_frame is None:
         raise RuntimeError(f"Cannot read first frame: {frames[0]}")
@@ -81,7 +83,7 @@ def main():
         raise RuntimeError(f"Cannot create video:\n{OUTPUT_VIDEO}")
 
     print(f"Sequence: {SEQUENCE_DIR.name}")
-    print(f"Total frames: {len(frames)}")
+    print(f"Frames to process: {total_frames} (full sequence)")
     print(f"Device: {DEVICE}")
     print(f"Output: {OUTPUT_VIDEO}")
 
@@ -134,7 +136,7 @@ def main():
 
             cv2.putText(
                 frame,
-                f"{SEQUENCE_DIR.name} | Frame {index}/{len(frames)}",
+                f"{SEQUENCE_DIR.name} | Frame {index}/{total_frames}",
                 (10, 25),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.6,
@@ -146,8 +148,8 @@ def main():
             writer.write(frame)
             written += 1
 
-            if index % 100 == 0 or index == len(frames):
-                print(f"Processed {index}/{len(frames)} frames")
+            if index % 100 == 0 or index == total_frames:
+                print(f"Processed {index}/{total_frames} frames")
 
     finally:
         writer.release()

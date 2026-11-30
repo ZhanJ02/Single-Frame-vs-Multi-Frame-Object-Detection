@@ -62,3 +62,20 @@ Desktop.ini
 *.temp
 *.swp
 *~
+
+# VisDrone datasets
+VisDrone2019-VID-test-dev/
+VisDrone2019-VID-train/
+VisDrone2019-VID-val/
+
+# Model checkpoints
+*.pt
+*.pth
+
+# Generated videos and large predictions
+*.mp4
+*.avi
+predictions_coco.json
+
+# Local FFmpeg executable
+/MilestoneP1_or_Milestone2/ffmpeg
