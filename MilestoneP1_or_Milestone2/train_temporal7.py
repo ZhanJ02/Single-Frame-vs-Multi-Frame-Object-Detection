@@ -1,6 +1,4 @@
-"""Seven-frame, center-target VisDrone VID training; custom state-dict checkpoints.
-Tested interfaces target ultralytics 8.4.0. See README before training.
-"""
+""" James Zhan Training script for temporal adapter """
 import argparse
 import csv
 import json

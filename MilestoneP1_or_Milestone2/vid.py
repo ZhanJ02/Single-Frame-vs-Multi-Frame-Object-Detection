@@ -1,3 +1,4 @@
+""" James Zhan YOLO Video Output """
 from pathlib import Path
 import re
 
@@ -5,8 +6,6 @@ import cv2
 import torch
 from ultralytics import YOLO
 
-
-# ================= EDIT SETTINGS HERE =================
 
 SEQUENCE_DIR = Path(
     r"C:\Users\zhanj\Single-Frame-vs-Multi-Frame-Object-Detection\MilestoneP1_or_Milestone2\VisDrone2019-VID-test-dev\sequences\uav0000201_00000_v"

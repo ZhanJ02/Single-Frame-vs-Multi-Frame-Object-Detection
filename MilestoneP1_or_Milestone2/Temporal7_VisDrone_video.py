@@ -1,6 +1,4 @@
-"""Seven-frame center-target VisDrone video and synchronized systems benchmark.
-Model classes and letterboxing match the supplied Temporal7 training script.
-"""
+""" James Zhan Video Output Code """
 import argparse
 import csv
 import json
